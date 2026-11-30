@@ -8,7 +8,9 @@
   </PropertyGroup>
 
   <ItemGroup>
+    <ProjectReference Include="..\BackgroundTuner.CoreLib\BackgroundTuner.Core.csproj" />
     <ProjectReference Include="..\BackgroundTuner\BackgroundTuner.csproj" />
+    <ProjectReference Include="..\MaintenanceBackgroundTuner\FieldBackgroundTuner.csproj" />
   </ItemGroup>
 
 </Project>

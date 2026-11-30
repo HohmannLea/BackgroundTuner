@@ -1,5 +1,6 @@
-using BackgroundTuner.Models;
+using BackgroundTuner.Core.Models;
 using BackgroundTuner.Services;
+using BackgroundTuner.Core.Services;
 using Microsoft.Win32;
 using System;
 using System.Collections.Generic;
@@ -225,19 +226,29 @@ namespace BackgroundTuner.ViewModels
 
             try
             {
-                var lineSummary = _dataset.Lines.Select(line => new
+                CalculationHistory jsonHistory = new CalculationHistory
                 {
-                    line._name,
-                    line._hasSensorBoost,
-                    line._masterDriftIntensity,
-                    line._currentDriftIntensity,
-                    line._masterBlankIntensity,
-                    line._currentBlankIntensity,
-                    line._theoBGFactorOld,
-                    line._correctedBGFactor,
-                });
+                    _lastUpdate = DateTime.Now,
+                };
 
-                var json = JsonSerializer.Serialize(lineSummary, new JsonSerializerOptions { WriteIndented = true });
+                HistoryEntry currentEntry = new HistoryEntry
+                {
+                    _timeStamp = DateTime.Now,
+                    _lineSummary = _dataset.Lines.Select(line => new LineSnapshot
+                    {
+                        _name = line._name ?? string.Empty,
+                        _masterDriftIntensity = line._masterDriftIntensity ?? 0.0,
+                        _currentDriftIntensity = line._currentDriftIntensity ?? 0.0,
+                        _masterBlankIntensity = line._masterBlankIntensity ?? 0.0,
+                        _currentBlankIntensity = line._currentBlankIntensity ?? 0.0,
+                        _theoBGFactorOld = line._theoBGFactorOld ?? 0.0,
+                        _correctedBGFactor = line._correctedBGFactor ?? 0.0
+                    }).ToList()
+                };
+
+                jsonHistory._historyEntries.Add(currentEntry);
+
+                var json = JsonSerializer.Serialize(jsonHistory, new JsonSerializerOptions { WriteIndented = true });
 
                 var outputDirectory = System.IO.Path.GetDirectoryName(outputFilePath) ?? AppContext.BaseDirectory;
                 var summaryPath = System.IO.Path.Combine(outputDirectory, "calculation_line_summary.json");

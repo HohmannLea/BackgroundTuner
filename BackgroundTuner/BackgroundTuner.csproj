@@ -8,6 +8,15 @@
     <UseWPF>true</UseWPF>
     <ApplicationIcon>Assets\brukerlogo.ico</ApplicationIcon>
     <StartupObject>BackgroundTuner.App</StartupObject>
+
+    <RuntimeIdentifier>win-x64</RuntimeIdentifier>
+    <SelfContained>true</SelfContained>
+    <PublishSingleFile>true</PublishSingleFile>
+    <EnableCompressionInSingleFile>true</EnableCompressionInSingleFile>
+    <IncludeNativeLibrariesForSelfExtract>true</IncludeNativeLibrariesForSelfExtract>
+    <IncludeAllContentForSelfExtract>true</IncludeAllContentForSelfExtract>
+    <PublishTrimmed>false</PublishTrimmed>
+    <DebugType>embedded</DebugType>
   </PropertyGroup>
 
   <ItemGroup>
@@ -17,7 +26,7 @@
   </ItemGroup>
 
   <ItemGroup>
-    <PackageReference Include="BrukerAXS.IO.SimpleBrmlReader.Xrf" Version="12.0.1" />
+    <ProjectReference Include="..\BackgroundTuner.CoreLib\BackgroundTuner.Core.csproj" />
   </ItemGroup>
 
 </Project>

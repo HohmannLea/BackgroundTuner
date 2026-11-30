@@ -1,5 +1,6 @@
 ﻿// See https://aka.ms/new-console-template for more information
-using BackgroundTuner.Models;
+using BackgroundTuner.Core.Models;
+using BackgroundTuner.Core.Services;
 using BackgroundTuner.Services;
 using BrukerAXS.IO.SimpleBrmlReader.Xrf;
 using System.Printing.IndexedProperties;

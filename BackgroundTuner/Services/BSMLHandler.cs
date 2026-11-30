@@ -1,4 +1,5 @@
-﻿using BackgroundTuner.Models;
+﻿using BackgroundTuner.Core.Models;
+using BackgroundTuner.Core.Services;
 using System;
 using System.Globalization;
 using System.IO;
